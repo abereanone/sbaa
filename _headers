@@ -1,0 +1,14 @@
+# Cloudflare Pages response headers.
+
+# WordPress gave an edited image a new filename, so an upload is safe to cache for a year.
+# (Images shrunk in place since then only ever got smaller.)
+/wp-content/uploads/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Theme, WordPress core and builder-cache files carry version hashes in their names.
+/wp-content/themes/*
+  Cache-Control: public, max-age=2592000
+/wp-includes/*
+  Cache-Control: public, max-age=2592000
+/wp-content/plugins/*
+  Cache-Control: public, max-age=2592000
